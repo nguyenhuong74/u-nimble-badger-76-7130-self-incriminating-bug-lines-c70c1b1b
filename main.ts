@@ -33,7 +33,8 @@ import { join } from "node:path";
 const line =
   "Photos app won't un-delete my 400 wedding photos just because I deleted them to prove the trash button works";
 
-// Gate: single line, 1-200 characters, no leading/trailing whitespace.
+// Gate: single line, 1-200 characters, clean spacing (no leading/trailing
+// whitespace, no double spaces or tabs sneaking into the final text).
 if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry must be a single line");
 }
@@ -42,6 +43,9 @@ if (line.length < 1 || line.length > 200) {
 }
 if (line !== line.trim()) {
   throw new Error("entry must not have leading/trailing whitespace");
+}
+if (/ {2,}|\t/.test(line)) {
+  throw new Error("entry must use single spaces between words");
 }
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
